@@ -85,6 +85,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ─── FAQ accordion ───
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach(other => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.faq-question');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // ─── Pre-fill contact form from Pricing & Solution CTAs ───
+  const budgetSelect = document.getElementById('budget');
+  const messageBox = document.getElementById('message');
+
+  document.querySelectorAll('.pricing-cta').forEach(cta => {
+    cta.addEventListener('click', () => {
+      const budget = cta.dataset.budget;
+      const pkg = cta.dataset.package;
+      if (budgetSelect && budget) {
+        budgetSelect.value = budget;
+      }
+      if (messageBox && pkg && messageBox.value.trim() === '') {
+        messageBox.value = `Hi Diwakar, I'm interested in the ${pkg} package. Here are a few details about my project:\n`;
+      }
+    });
+  });
+
+  document.querySelectorAll('.solution-cta').forEach(cta => {
+    cta.addEventListener('click', () => {
+      const solution = cta.dataset.solution;
+      if (messageBox && solution) {
+        messageBox.value = `Hi Diwakar, I'm interested in building a ${solution}. Here is what I have in mind:\n`;
+      }
+    });
+  });
+
   // ─── Contact form (Google Forms submission) ───
   const form = document.getElementById('contactForm');
   const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSedePCBZOxSJnRIkhFCx82kqJEN0-ZYbwUsWkTtXxeCWXI3_w/formResponse';
