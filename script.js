@@ -107,6 +107,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─── Pre-fill contact form from Pricing & Solution CTAs ───
   const budgetSelect = document.getElementById('budget');
   const messageBox = document.getElementById('message');
+  const requestedSolution = new URLSearchParams(window.location.search).get('solution');
+
+  if (messageBox && requestedSolution && !messageBox.value.trim()) {
+    messageBox.value = `Hi Diwakar, I'm interested in building a ${requestedSolution}. Here is what I have in mind:\n`;
+  }
 
   document.querySelectorAll('.pricing-cta').forEach(cta => {
     cta.addEventListener('click', () => {
@@ -134,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('contactForm');
   const GOOGLE_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSedePCBZOxSJnRIkhFCx82kqJEN0-ZYbwUsWkTtXxeCWXI3_w/formResponse';
 
-  form.addEventListener('submit', async (e) => {
+  if (form) form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     // ─── Honeypot spam protection ───
