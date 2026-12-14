@@ -11,6 +11,30 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  // ─── Background toggle ───
+  const backgroundToggle = document.getElementById('backgroundToggle');
+  if (backgroundToggle) {
+    const root = document.documentElement;
+    const updateBackgroundToggle = () => {
+      const isLight = root.classList.contains('light-background');
+      const label = isLight ? 'Switch to dark background' : 'Switch to light background';
+      backgroundToggle.setAttribute('aria-pressed', String(isLight));
+      backgroundToggle.setAttribute('aria-label', label);
+      backgroundToggle.title = label;
+    };
+
+    updateBackgroundToggle();
+    backgroundToggle.addEventListener('click', () => {
+      const isLight = root.classList.toggle('light-background');
+      updateBackgroundToggle();
+      try {
+        localStorage.setItem('background-theme', isLight ? 'light' : 'dark');
+      } catch (error) {
+        console.error('Unable to save background preference:', error);
+      }
+    });
+  }
+
   // ─── Mobile menu ───
   const hamburger = document.getElementById('hamburger');
   const navLinks  = document.getElementById('navLinks');

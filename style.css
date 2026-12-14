@@ -31,6 +31,16 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
+html.light-background {
+  --bg: #f5f6fb;
+  --bg-card: #fff;
+  --bg-card-hover: #eef0fa;
+  --surface: #e9ebf5;
+  --border: rgba(20,20,40,.12);
+  --text: #252538;
+  --text-dim: #5c6070;
+  --shadow: 0 4px 30px rgba(0,0,0,.1);
+}
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
 ul { list-style: none; }
@@ -134,6 +144,33 @@ ul { list-style: none; }
   transition: width .3s;
 }
 .nav-links a:hover::after { width: 100%; }
+.background-toggle {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(129,140,248,.25);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(129,140,248,.1);
+  color: var(--accent);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.background-toggle:hover {
+  border-color: transparent;
+  background: var(--gradient);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(129,140,248,.3);
+}
+.background-toggle svg { width: 20px; height: 20px; transition: transform .35s ease; }
+.background-toggle:hover svg { transform: rotate(12deg); }
+.background-toggle__moon { display: none; }
+html.light-background .background-toggle__sun { display: none; }
+html.light-background .background-toggle__moon { display: block; }
+.background-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .nav-cta {
   background: var(--gradient) !important;
   -webkit-background-clip: initial !important;
@@ -146,6 +183,9 @@ ul { list-style: none; }
 }
 .nav-cta::after { display: none !important; }
 .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(129,140,248,.35); }
+
+html.light-background #navbar.scrolled { background: rgba(245,246,251,.9); }
+html.light-background .nav-links a:hover { color: var(--text); }
 
 .hamburger {
   display: none; flex-direction: column; gap: 5px;
@@ -937,6 +977,7 @@ footer {
     transition: right .4s ease;
     padding: 40px;
   }
+  html.light-background .nav-links { background: rgba(245,246,251,.97); }
   .nav-links.active { right: 0; }
   .hamburger { display: flex; z-index: 1001; }
   .nav-cta { margin-top: 16px; text-align: center; }
