@@ -375,7 +375,7 @@ ul { list-style: none; }
 /* ═══════════════════════════════════════════
    SERVICES
    ═══════════════════════════════════════════ */
-.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .service-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -406,6 +406,9 @@ ul { list-style: none; }
 .service-icon svg { width: 28px; height: 28px; }
 .service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
 .service-card p { color: var(--text-dim); font-size: .95rem; margin-bottom: 20px; }
+.service-includes { display: grid; gap: 10px; margin: 0 0 24px; }
+.service-includes li { color: var(--text-dim); font-size: .9rem; padding-left: 20px; position: relative; }
+.service-includes li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); }
 .service-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .service-tags li {
   padding: 4px 12px;
@@ -947,6 +950,7 @@ footer {
   .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
 
   .cta-box { padding: 48px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
   .solutions-grid { grid-template-columns: 1fr; }
   .whatsapp-float { bottom: 18px; right: 18px; width: 52px; height: 52px; }
   .whatsapp-tooltip { display: none; }
